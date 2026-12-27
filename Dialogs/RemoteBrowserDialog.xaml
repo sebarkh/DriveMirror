@@ -1,0 +1,141 @@
+<Window x:Class="DriveMirror.Dialogs.RemoteBrowserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Wybierz folder na Google Drive"
+        Icon="pack://application:,,,/Assets/DriveMirror.ico"
+        Width="560"
+        Height="520"
+        MinWidth="460"
+        MinHeight="400"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgPrimary}">
+
+    <Grid Margin="18,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Path Bar & Navigation -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button x:Name="UpButton"
+                    DockPanel.Dock="Left"
+                    Content="⬆ W górę"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="UpButton_Click"
+                    Margin="0,0,8,0"/>
+            <Button x:Name="RefreshButton"
+                    DockPanel.Dock="Right"
+                    Content="↻ Odśwież"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="RefreshButton_Click"
+                    Margin="8,0,0,0"/>
+            <Border Background="{StaticResource BgInput}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,7">
+                <TextBlock x:Name="CurrentPathText"
+                           Text="gdrive:/"
+                           Foreground="#BFDBFE"
+                           FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center"/>
+            </Border>
+        </DockPanel>
+
+        <!-- New Folder Bar -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="NewFolderTextBox"
+                     Grid.Column="0"
+                     Style="{StaticResource DarkTextBox}"
+                     ToolTip="Wpisz nazwę nowego folderu do utworzenia w bieżącej lokalizacji"
+                     Margin="0,0,8,0"/>
+            <Button x:Name="CreateFolderButton"
+                    Grid.Column="1"
+                    Content="＋ Nowy folder tutaj"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="CreateFolder_Click"/>
+        </Grid>
+
+        <!-- Status / Loading Info -->
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="2"
+                   Text="Wczytywanie folderów z Google Drive…"
+                   Foreground="{StaticResource TextSecondary}"
+                   FontSize="12"
+                   Margin="2,0,0,6"/>
+
+        <!-- Folder List -->
+        <ListBox x:Name="FoldersListBox"
+                 Grid.Row="3"
+                 Background="{StaticResource BgSurface}"
+                 BorderBrush="{StaticResource BorderSubtle}"
+                 BorderThickness="1"
+                 Foreground="{StaticResource TextPrimary}"
+                 MouseDoubleClick="FoldersListBox_MouseDoubleClick"
+                 SelectionChanged="FoldersListBox_SelectionChanged">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="12,8"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#F1F5F9"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#222838"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#1E3A5F"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📁" Margin="0,0,10,0" FontSize="14"/>
+                        <TextBlock Text="{Binding}" FontSize="13.5"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Tip -->
+        <TextBlock Grid.Row="4"
+                   Text="Kliknij dwukrotnie folder, aby do niego wejść. Następnie kliknij „Wybierz”."
+                   Foreground="{StaticResource TextMuted}"
+                   FontSize="11.5"
+                   Margin="0,8,0,12"/>
+
+        <!-- Bottom Action Buttons -->
+        <DockPanel Grid.Row="5">
+            <Button DockPanel.Dock="Left"
+                    Content="Anuluj"
+                    Style="{StaticResource SecondaryButton}"
+                    IsCancel="True"
+                    MinWidth="85"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="SelectCurrentButton"
+                        Content="Wybierz bieżący folder"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="SelectCurrent_Click"
+                        Margin="0,0,8,0"/>
+                <Button x:Name="SelectHighlightedButton"
+                        Content="Wybierz zaznaczony"
+                        Style="{StaticResource PrimaryButton}"
+                        IsEnabled="False"
+                        Click="SelectHighlighted_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
